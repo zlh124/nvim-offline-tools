@@ -1,0 +1,59 @@
+# 第三方软件声明
+
+本仓库是 Neovim 配置使用的离线工具包，包含按上游许可证再分发的第三方工具。它们仍归
+各自作者所有，并继续适用各自的许可证；这些许可证不适用于配置仓库自己的 Lua 配置代码。
+
+## 随离线包分发的工具
+
+| 工具 | 版本 | 许可证 | 上游 | 许可证文本 |
+|------|------|--------|------|------------|
+| pyright | 1.1.414 | MIT | <https://github.com/microsoft/pyright> | `licenses/tools/pyright/LICENSE.txt` |
+| lua-language-server | 3.19.4 | MIT | <https://github.com/LuaLS/lua-language-server> | `licenses/tools/lua-language-server/LICENSE` |
+| clangd | 23.1.0 | Apache-2.0 WITH LLVM-exception | <https://github.com/clangd/clangd> | `licenses/tools/clangd/LICENSE.TXT` |
+| vscode-json-language-server（vscode-langservers-extracted） | 4.10.0 | MIT | <https://github.com/hrsh7th/vscode-langservers-extracted> | `licenses/tools/vscode-langservers-extracted/LICENSE` |
+| yaml-language-server | 1.25.0 | MIT | <https://github.com/redhat-developer/yaml-language-server> | `licenses/tools/yaml-language-server/LICENSE` |
+| taplo | 0.10.0 | MIT | <https://github.com/tamasfe/taplo> | `licenses/tools/taplo/LICENSE` |
+| typos-lsp | 0.1.59 | MIT | <https://github.com/tekumara/typos-lsp> | `licenses/tools/typos-lsp/LICENSE` |
+| clang-format | 23.1.5 | Apache-2.0 WITH LLVM-exception | <https://github.com/llvm/llvm-project> | `licenses/tools/clang-format/LICENSE.md` |
+| codelldb | 1.12.3 | MIT；内含 LLDB（Apache-2.0 WITH LLVM-exception）和 Python 3.12（PSF） | <https://github.com/vadimcn/codelldb> | `licenses/tools/codelldb/` |
+| ruff | 0.17.7 | MIT | <https://github.com/astral-sh/ruff> | `licenses/tools/ruff/LICENSE` |
+| black | 26.10.1 | MIT | <https://github.com/psf/black> | `licenses/tools/black/licenses/LICENSE` |
+| stylua | 2.7.0 | MPL-2.0 | <https://github.com/JohnnyMorganz/StyLua> | `licenses/tools/stylua/LICENSE.md` |
+| jq | 1.8.2 | MIT（COPYING 内含第三方组件声明） | <https://github.com/jqlang/jq> | `licenses/tools/jq/COPYING` |
+| prettier | 3.10.3 | MIT | <https://github.com/prettier/prettier> | `licenses/tools/prettier/LICENSE` |
+| shfmt | 3.15.0 | BSD-3-Clause | <https://github.com/mvdan/sh> | `licenses/tools/shfmt/LICENSE` |
+| debugpy-adapter（debugpy） | 1.8.22 | MIT | <https://github.com/microsoft/debugpy> | `licenses/tools/debugpy/licenses/LICENSE` |
+| pytest | 9.2.0 | MIT | <https://github.com/pytest-dev/pytest> | `licenses/tools/pytest/licenses/LICENSE` |
+| lazygit | 0.68.0 | MIT | <https://github.com/jesseduffield/lazygit> | `licenses/tools/lazygit/LICENSE` |
+| ripgrep | 16.0.0 | MIT OR Unlicense | <https://github.com/BurntSushi/ripgrep> | `licenses/tools/ripgrep/` |
+| fd | 10.5.2 | MIT OR Apache-2.0 | <https://github.com/sharkdp/fd> | `licenses/tools/fd/` |
+
+## 随离线包分发的传递依赖
+
+- `prettier`、`pyright`、`vscode-langservers-extracted`、`yaml-language-server`
+  的 npm 依赖树中共有 51 个包。版本与许可证标识见
+  `licenses/npm/PACKAGES.txt`，完整许可证文本见 `licenses/npm/`，
+  npm 锁文件见 `licenses/npm/package-lock.json`。
+- black、pytest、debugpy 的 Python 依赖树中共有 15 个包。版本与许可证标识见
+  `licenses/python/PACKAGES.txt`，完整许可证文本见
+  `licenses/python/`，依赖锁定见 `licenses/python/requirements.lock`。
+- 安装后的工具目录内也保留了这些依赖自带的许可证文件。
+
+## 源码与许可证说明
+
+- `sources/` 保存了 clangd、codelldb、fd、jq、lazygit、ripgrep、ruff、shfmt、
+  StyLua、taplo、typos-lsp 等项目的源码归档，便于核对许可证和第三方声明。
+- ruff 的 CycloneDX SBOM 见 `licenses/tools/ruff/ruff.cyclonedx.json`。
+- StyLua 使用 MPL-2.0；本仓库同时提供 StyLua 2.7.0 的完整源码归档
+  `sources/StyLua-v2.7.0.tar.gz`。
+- codelldb 内含 LLDB，相关 LLVM 许可证文本见
+  `licenses/tools/codelldb/LLVM-LICENSE.TXT`。
+- codelldb 还自带 `libpython312.so`，Python 3.12 的许可证文本见
+  `licenses/tools/codelldb/Python-3.12-LICENSE.txt`。
+- 为了让 Python 工具不绑定到构建时的 CPython 版本，离线包中的 black、pytest、debugpy
+  使用上游发行包中的纯 Python 实现，未包含针对 CPython 3.13 编译的加速扩展模块。
+  这是对 Python 发行包内容的重新打包，并非修改这些项目的源代码。
+- Node.js 与 Python 运行时由服务器提供，不包含在此离线包中。
+
+以上仅为第三方许可证标识与文本的整理，不构成法律意见；如需对外公开发布或商业分发，
+建议按团队合规流程复核。
