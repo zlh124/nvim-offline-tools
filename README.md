@@ -74,7 +74,8 @@ Neovim tree-sitter `language_version` 为 15：
 
 解析器会安装到
 `${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/{parser,parser-info,queries}`。服务器上的
-nvim-treesitter 插件应使用与上面提交相同或兼容的版本；插件本身不在离线包内。
+配置使用 Neovim 内置 tree-sitter，不需要 nvim-treesitter 插件；queries 与 revision 元数据
+来自 nvim-treesitter 快照，仅用于固定 parser 版本。
 
 服务器需要提供：
 

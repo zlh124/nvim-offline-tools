@@ -50,6 +50,9 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 解析器使用 tree-sitter CLI 0.27.3 构建；CLI 不随离线包分发。tree-sitter 项目的许可证文本见
 `licenses/treesitter/tree-sitter/LICENSE`。
 
+nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照复制的 queries 和 revision
+元数据。配置运行时使用 Neovim 内置 tree-sitter，不依赖该插件。
+
 ## 随离线包分发的传递依赖
 
 - `prettier`、`pyright`、`vscode-langservers-extracted`、`yaml-language-server`

@@ -1,6 +1,6 @@
 # Tree-sitter parser bundle (Linux x86_64)
 #
-# nvim-treesitter plugin commit: 4916d6592ede8c07973490d9322f187e07dfefac
+# parser revisions pinned from nvim-treesitter commit: 4916d6592ede8c07973490d9322f187e07dfefac
 # Neovim tree-sitter language_version at build time: 15
 # Build tool: tree-sitter CLI 0.27.3
 #
