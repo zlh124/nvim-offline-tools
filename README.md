@@ -3,6 +3,9 @@
 本仓库是 Neovim 配置的离线工具包，由主配置仓库以 git submodule 方式挂载在
 `vendor/offline`，供无法访问外网的服务器使用。
 
+仓库按平台分分支：`linux-x86_64`（默认分支）对应 Linux，`windows-x86_64` 对应 Windows。
+Windows 离线安装使用主配置仓库的 `scripts/install-binaries-offline.ps1`。
+
 ## 目录内容
 
 - `linux-x86_64/tools.tar.xz.part-00` ~ `part-03`：按文件名顺序拼接后得到完整的
