@@ -1,5 +1,5 @@
 # 离线归档和源码归档是二进制文件
-linux-x86_64/tools.tar.xz.part-* binary
-linux-x86_64/tools.tar.xz binary
+windows-x86_64/tools.zip.part-* binary
+windows-x86_64/tools.zip binary
 sources/**/*.tar.gz binary
-parsers/**/*.so binary
+parsers/**/*.dll binary

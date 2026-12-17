@@ -1,4 +1,4 @@
-# 离线包版本清单（Linux x86_64）
+# 离线包版本清单（Windows x86_64）
 #
 # 运行时要求（不包含在离线包中）:
 #   Node.js >= 18  -> prettier / pyright / JSON LSP / YAML LSP

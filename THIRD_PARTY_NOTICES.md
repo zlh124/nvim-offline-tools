@@ -1,7 +1,7 @@
 # 第三方软件声明
 
-本仓库是 Neovim 配置使用的离线工具包，包含按上游许可证再分发的第三方工具和
-Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自的许可证；这些许可证不适用于
+本分支（windows-x86_64）是 Neovim 配置使用的 Windows x86_64 离线工具包，包含按上游
+许可证再分发的第三方工具和 Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自的许可证；这些许可证不适用于
 配置仓库自己的 Lua 配置代码。
 
 ## 随离线包分发的工具
@@ -31,7 +31,7 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 
 ## Tree-sitter 解析器
 
-`parsers/linux-x86_64/` 中的解析器二进制由对应版本的源码编译，queries 和 parser revision
+`parsers/windows-x86_64/` 中的解析器 DLL 由对应版本的源码编译，queries 和 parser revision
 元数据来自 nvim-treesitter 快照。构建时的 Neovim tree-sitter `language_version` 为 15。
 
 | 组件 | 版本 / 提交 | 许可证 | 上游 | 许可证文本 |
@@ -47,7 +47,7 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 | tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-yaml> | `licenses/treesitter/tree-sitter-yaml/LICENSE` |
 | nvim-treesitter（queries 与 revision 元数据） | 4916d6592ede8c07973490d9322f187e07dfefac | Apache-2.0 | <https://github.com/nvim-treesitter/nvim-treesitter> | `licenses/treesitter/nvim-treesitter/LICENSE` |
 
-解析器使用 tree-sitter CLI 0.27.3 构建；CLI 不随离线包分发。tree-sitter 项目的许可证文本见
+解析器使用 llvm-mingw clang 23.1.8（x86_64-w64-windows-gnu，UCRT）交叉编译；编译工具不随离线包分发。tree-sitter 项目的许可证文本见
 `licenses/treesitter/tree-sitter/LICENSE`。
 
 nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照复制的 queries 和 revision
@@ -74,7 +74,7 @@ nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照�
   `sources/StyLua-v2.7.0.tar.gz`。
 - codelldb 内含 LLDB，相关 LLVM 许可证文本见
   `licenses/tools/codelldb/LLVM-LICENSE.TXT`。
-- codelldb 还自带 `libpython312.so`，Python 3.12 的许可证文本见
+- codelldb 还自带 `python312.dll`（以及 `python3.dll`），Python 3.12 的许可证文本见
   `licenses/tools/codelldb/Python-3.12-LICENSE.txt`。
 - 为了让 Python 工具不绑定到构建时的 CPython 版本，离线包中的 black、pytest、debugpy
   使用上游发行包中的纯 Python 实现，未包含针对 CPython 3.13 编译的加速扩展模块。

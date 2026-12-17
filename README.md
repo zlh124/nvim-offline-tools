@@ -1,18 +1,20 @@
-# nvim-offline-tools
+# nvim-offline-tools（Windows x86_64）
 
 本仓库是 Neovim 配置的离线工具包，由主配置仓库以 git submodule 方式挂载在
-`vendor/offline`，供无法访问外网的服务器使用。
+`vendor/offline`，供无法访问外网的 Windows x86_64 服务器使用。
+
+仓库按平台分分支：`linux-x86_64`（默认分支）对应 Linux，`windows-x86_64` 对应 Windows。
 
 ## 目录内容
 
-- `linux-x86_64/tools.tar.xz.part-00` ~ `part-03`：按文件名顺序拼接后得到完整的
-  `tools.tar.xz` 工具归档（约 202MB）。
-- `linux-x86_64/tools.tar.xz.sha256`：完整归档的 SHA256，安装脚本会校验。
-- `linux-x86_64/versions.txt`：工具固定版本清单。
+- `windows-x86_64/tools.zip.part-00` ~ `part-02`：按文件名顺序拼接后得到完整的
+  `tools.zip` 工具归档（约 180MB）。
+- `windows-x86_64/tools.zip.sha256`：完整归档的 SHA256，安装脚本会校验。
+- `windows-x86_64/versions.txt`：工具固定版本清单。
 - `licenses/`：随包分发的第三方许可证全文，以及 npm / Python 传递依赖的
   `PACKAGES.txt` 清单。
 - `sources/`：部分工具对应版本的源码归档，用于许可证核对和 MPL-2.0 源码提供。
-- `parsers/linux-x86_64/`：10 个 Tree-sitter 解析器二进制、queries 和 parser-info
+- `parsers/windows-x86_64/`：10 个 Tree-sitter 解析器 DLL、queries 和 parser-info
   版本元数据。
 - `THIRD_PARTY_NOTICES.md`：第三方软件声明。
 
@@ -41,11 +43,16 @@
 | ripgrep | 16.0.0 | 无额外运行时 |
 | fd | 10.5.2 | 无额外运行时 |
 
+`tools.zip` 中的 `bin/` 同时包含本地可执行文件（`.exe`）和 Node / Python 工具的
+`.cmd` 包装脚本；工具的实际文件位于 `npm/`、`python-packages/`、`clangd/`、
+`lua-language-server/`、`codelldb/` 等目录中。
+
 ## Tree-sitter 解析器
 
 离线包同时包含本配置使用的 10 个 Tree-sitter 解析器，固定在
-nvim-treesitter 提交 `4916d6592ede8c07973490d9322f187e07dfefac`，构建时的
-Neovim tree-sitter `language_version` 为 15：
+nvim-treesitter 提交 `4916d6592ede8c07973490d9322f187e07dfefac`，queries 和 revision
+元数据来自该快照。解析器使用 llvm-mingw clang 23.1.8（x86_64-w64-windows-gnu，
+UCRT）从对应源码交叉编译为 Windows DLL：
 
 | 解析器 | 版本 / 提交 |
 |--------|-------------|
@@ -62,24 +69,32 @@ Neovim tree-sitter `language_version` 为 15：
 
 ## 安装
 
-在初始化了本子模块的主配置仓库中执行（服务器上不联网）：
+在初始化了本子模块的主配置仓库中，先将子模块切到 Windows 分支，然后执行（服务器上不联网）：
 
-```bash
-./scripts/install-binaries-offline.sh
+```powershell
+git -C vendor/offline fetch origin windows-x86_64
+git -C vendor/offline checkout windows-x86_64
+.\scripts\install-binaries-offline.ps1
 ```
 
-脚本会把内容解压到
-`${NVIM_TOOLS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/nvim/tools}`，Neovim 启动时由
-`lua/config/path.lua` 把其中的 `bin/` 自动加入 `PATH`。
+脚本会：
 
-解析器会安装到
-`${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/{parser,parser-info,queries}`。服务器上的
-配置使用 Neovim 内置 tree-sitter，不需要 nvim-treesitter 插件；queries 与 revision 元数据
-来自 nvim-treesitter 快照，仅用于固定 parser 版本。
+- 校验并拼接 `windows-x86_64/tools.zip.part-*`，解压工具到
+  `%LOCALAPPDATA%\nvim-data\tools`（如果设置了 `XDG_DATA_HOME`，则为
+  `%XDG_DATA_HOME%\nvim\tools`；也可用 `NVIM_TOOLS_DIR` 覆盖）。
+- 把解析器 DLL、queries 和 parser-info 安装到
+  `%LOCALAPPDATA%\nvim-data\site\{parser,parser-info,queries}`
+  （或 `%XDG_DATA_HOME%\nvim\site`）。
+- 将 `licenses/`、`sources/` 和 `THIRD_PARTY_NOTICES.md` 复制到工具目录。
+
+如果工具目录已存在，脚本会拒绝覆盖，直到使用 `-Force` 参数；此时旧目录会先被备份。
+
+Neovim 启动时由 `lua/config/path.lua` 把工具目录中的 `bin\` 自动加入 `PATH`。
 
 服务器需要提供：
 
-- Linux x86_64、`tar`、`xz`
+- Windows 10 或更高版本，x86_64
+- PowerShell 5.1+
 - Node.js >= 18（prettier / pyright / JSON LSP / YAML LSP）
 - Python >= 3.10（black / pytest / debugpy-adapter）
 
