@@ -1,0 +1,21 @@
+# Tree-sitter parser bundle (Linux x86_64)
+#
+# nvim-treesitter plugin commit: 4916d6592ede8c07973490d9322f187e07dfefac
+# Neovim tree-sitter language_version at build time: 15
+# Build tool: tree-sitter CLI 0.27.3
+#
+# Installed by scripts/install-binaries-offline.sh to:
+#   ${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/parser
+#   ${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/parser-info
+#   ${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/queries
+#
+lua 10fe0054734eec83049514ea2e718b2a56acd0c9
+python v0.25.0
+c ae19b676b13bdcc13b7665397e6d9b14975473dd
+cpp 8b5b49eb196bec7040441bee33b2c9a4838d6967
+bash a06c2e4415e9bc0346c6b86d401879ffb44058f7
+json 001c28d7a29832b06b0e831ec77845553c89b56d
+markdown f969cd3ae3f9fbd4e43205431d0ae286014c05b5
+markdown_inline f969cd3ae3f9fbd4e43205431d0ae286014c05b5
+java e10607b45ff745f5f876bfa3e94fbcc6b44bdc11
+yaml 4463985dfccc640f3d6991e3396a2047610cf5f8

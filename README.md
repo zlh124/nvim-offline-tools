@@ -12,6 +12,8 @@
 - `licenses/`：随包分发的第三方许可证全文，以及 npm / Python 传递依赖的
   `PACKAGES.txt` 清单。
 - `sources/`：部分工具对应版本的源码归档，用于许可证核对和 MPL-2.0 源码提供。
+- `parsers/linux-x86_64/`：10 个 Tree-sitter 解析器二进制、queries 和 parser-info
+  版本元数据。
 - `THIRD_PARTY_NOTICES.md`：第三方软件声明。
 
 ## 工具清单
@@ -39,6 +41,25 @@
 | ripgrep | 16.0.0 | 无额外运行时 |
 | fd | 10.5.2 | 无额外运行时 |
 
+## Tree-sitter 解析器
+
+离线包同时包含本配置使用的 10 个 Tree-sitter 解析器，固定在
+nvim-treesitter 提交 `4916d6592ede8c07973490d9322f187e07dfefac`，构建时的
+Neovim tree-sitter `language_version` 为 15：
+
+| 解析器 | 版本 / 提交 |
+|--------|-------------|
+| lua | 10fe0054734eec83049514ea2e718b2a56acd0c9 |
+| python | v0.25.0 |
+| c | ae19b676b13bdcc13b7665397e6d9b14975473dd |
+| cpp | 8b5b49eb196bec7040441bee33b2c9a4838d6967 |
+| bash | a06c2e4415e9bc0346c6b86d401879ffb44058f7 |
+| json | 001c28d7a29832b06b0e831ec77845553c89b56d |
+| markdown | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 |
+| markdown_inline | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 |
+| java | e10607b45ff745f5f876bfa3e94fbcc6b44bdc11 |
+| yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 |
+
 ## 安装
 
 在初始化了本子模块的主配置仓库中执行（服务器上不联网）：
@@ -50,6 +71,10 @@
 脚本会把内容解压到
 `${NVIM_TOOLS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/nvim/tools}`，Neovim 启动时由
 `lua/config/path.lua` 把其中的 `bin/` 自动加入 `PATH`。
+
+解析器会安装到
+`${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/{parser,parser-info,queries}`。服务器上的
+nvim-treesitter 插件应使用与上面提交相同或兼容的版本；插件本身不在离线包内。
 
 服务器需要提供：
 

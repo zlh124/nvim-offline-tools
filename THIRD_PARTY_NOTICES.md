@@ -1,7 +1,8 @@
 # 第三方软件声明
 
-本仓库是 Neovim 配置使用的离线工具包，包含按上游许可证再分发的第三方工具。它们仍归
-各自作者所有，并继续适用各自的许可证；这些许可证不适用于配置仓库自己的 Lua 配置代码。
+本仓库是 Neovim 配置使用的离线工具包，包含按上游许可证再分发的第三方工具和
+Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自的许可证；这些许可证不适用于
+配置仓库自己的 Lua 配置代码。
 
 ## 随离线包分发的工具
 
@@ -28,6 +29,27 @@
 | ripgrep | 16.0.0 | MIT OR Unlicense | <https://github.com/BurntSushi/ripgrep> | `licenses/tools/ripgrep/` |
 | fd | 10.5.2 | MIT OR Apache-2.0 | <https://github.com/sharkdp/fd> | `licenses/tools/fd/` |
 
+## Tree-sitter 解析器
+
+`parsers/linux-x86_64/` 中的解析器二进制由对应版本的源码编译，queries 和 parser revision
+元数据来自 nvim-treesitter 快照。构建时的 Neovim tree-sitter `language_version` 为 15。
+
+| 组件 | 版本 / 提交 | 许可证 | 上游 | 许可证文本 |
+|------|-------------|--------|------|------------|
+| tree-sitter-lua | 10fe0054734eec83049514ea2e718b2a56acd0c9 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-lua> | `licenses/treesitter/tree-sitter-lua/LICENSE.md` |
+| tree-sitter-python | v0.25.0 | MIT | <https://github.com/tree-sitter/tree-sitter-python> | `licenses/treesitter/tree-sitter-python/LICENSE` |
+| tree-sitter-c | ae19b676b13bdcc13b7665397e6d9b14975473dd | MIT | <https://github.com/tree-sitter/tree-sitter-c> | `licenses/treesitter/tree-sitter-c/LICENSE` |
+| tree-sitter-cpp | 8b5b49eb196bec7040441bee33b2c9a4838d6967 | MIT | <https://github.com/tree-sitter/tree-sitter-cpp> | `licenses/treesitter/tree-sitter-cpp/LICENSE` |
+| tree-sitter-bash | a06c2e4415e9bc0346c6b86d401879ffb44058f7 | MIT | <https://github.com/tree-sitter/tree-sitter-bash> | `licenses/treesitter/tree-sitter-bash/LICENSE` |
+| tree-sitter-json | 001c28d7a29832b06b0e831ec77845553c89b56d | MIT | <https://github.com/tree-sitter/tree-sitter-json> | `licenses/treesitter/tree-sitter-json/LICENSE` |
+| tree-sitter-markdown（markdown / markdown_inline） | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-markdown> | `licenses/treesitter/tree-sitter-markdown/LICENSE` |
+| tree-sitter-java | e10607b45ff745f5f876bfa3e94fbcc6b44bdc11 | MIT | <https://github.com/tree-sitter/tree-sitter-java> | `licenses/treesitter/tree-sitter-java/LICENSE` |
+| tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-yaml> | `licenses/treesitter/tree-sitter-yaml/LICENSE` |
+| nvim-treesitter（queries 与 revision 元数据） | 4916d6592ede8c07973490d9322f187e07dfefac | Apache-2.0 | <https://github.com/nvim-treesitter/nvim-treesitter> | `licenses/treesitter/nvim-treesitter/LICENSE` |
+
+解析器使用 tree-sitter CLI 0.27.3 构建；CLI 不随离线包分发。tree-sitter 项目的许可证文本见
+`licenses/treesitter/tree-sitter/LICENSE`。
+
 ## 随离线包分发的传递依赖
 
 - `prettier`、`pyright`、`vscode-langservers-extracted`、`yaml-language-server`
@@ -43,6 +65,7 @@
 
 - `sources/` 保存了 clangd、codelldb、fd、jq、lazygit、ripgrep、ruff、shfmt、
   StyLua、taplo、typos-lsp 等项目的源码归档，便于核对许可证和第三方声明。
+- `sources/treesitter/` 保存上述 Tree-sitter 解析器源码归档和 nvim-treesitter 快照。
 - ruff 的 CycloneDX SBOM 见 `licenses/tools/ruff/ruff.cyclonedx.json`。
 - StyLua 使用 MPL-2.0；本仓库同时提供 StyLua 2.7.0 的完整源码归档
   `sources/StyLua-v2.7.0.tar.gz`。
