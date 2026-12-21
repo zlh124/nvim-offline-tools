@@ -19,23 +19,7 @@ MPL-2.0 源码提供）和第三方声明追溯。
 | `boolbase-master.tar.gz` | boolbase | npm 依赖 1.0.0 | 补全 npm 包缺失的许可证 |
 | `vscode-l10n-main.tar.gz` | @vscode/l10n | npm 依赖 0.0.18 | 补全 npm 包缺失的许可证 |
 
-## Tree-sitter 解析器
-
-`sources/treesitter/` 保存以下解析器源码归档及 nvim-treesitter 插件快照：
-
-| 文件 | 项目 | 版本 / 提交 |
-|------|------|-------------|
-| `tree-sitter-lua-10fe0054734eec83049514ea2e718b2a56acd0c9.tar.gz` | tree-sitter-lua | 10fe0054734eec83049514ea2e718b2a56acd0c9 |
-| `tree-sitter-python-v0.25.0.tar.gz` | tree-sitter-python | v0.25.0 |
-| `tree-sitter-c-ae19b676b13bdcc13b7665397e6d9b14975473dd.tar.gz` | tree-sitter-c | ae19b676b13bdcc13b7665397e6d9b14975473dd |
-| `tree-sitter-cpp-8b5b49eb196bec7040441bee33b2c9a4838d6967.tar.gz` | tree-sitter-cpp | 8b5b49eb196bec7040441bee33b2c9a4838d6967 |
-| `tree-sitter-bash-a06c2e4415e9bc0346c6b86d401879ffb44058f7.tar.gz` | tree-sitter-bash | a06c2e4415e9bc0346c6b86d401879ffb44058f7 |
-| `tree-sitter-json-001c28d7a29832b06b0e831ec77845553c89b56d.tar.gz` | tree-sitter-json | 001c28d7a29832b06b0e831ec77845553c89b56d |
-| `tree-sitter-markdown-f969cd3ae3f9fbd4e43205431d0ae286014c05b5.tar.gz` | tree-sitter-markdown | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 |
-| `tree-sitter-java-e10607b45ff745f5f876bfa3e94fbcc6b44bdc11.tar.gz` | tree-sitter-java | e10607b45ff745f5f876bfa3e94fbcc6b44bdc11 |
-| `tree-sitter-yaml-4463985dfccc640f3d6991e3396a2047610cf5f8.tar.gz` | tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 |
-| `nvim-treesitter-4916d6592ede8c07973490d9322f187e07dfefac.tar.gz` | nvim-treesitter | 4916d6592ede8c07973490d9322f187e07dfefac |
-
-markdown 与 markdown_inline 两个解析器共用 `tree-sitter-markdown` 源码归档。
-
 这些归档均来自各项目的 GitHub 仓库标签或默认分支的源码快照。
+
+> arm64 分支的 clangd 二进制为 23.1.7（来自 `clangd-bin` 预编译包）；
+> `clangd-23.1.0.tar.gz` 为 clangd 仓库的 23.1.0 快照。

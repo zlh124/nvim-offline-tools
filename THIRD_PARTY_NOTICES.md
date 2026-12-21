@@ -1,8 +1,8 @@
 # 第三方软件声明
 
-本仓库是 Neovim 配置使用的离线工具包，包含按上游许可证再分发的第三方工具和
-Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自的许可证；这些许可证不适用于
-配置仓库自己的 Lua 配置代码。
+本分支（linux-arm64）是 Neovim 配置使用的 Linux arm64 离线工具包，包含按上游
+许可证再分发的第三方工具和 Tree-sitter 解析器。它们仍归各自作者所有，并继续适用
+各自的许可证；这些许可证不适用于配置仓库自己的 Lua 配置代码。
 
 ## 随离线包分发的工具
 
@@ -10,7 +10,7 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 |------|------|--------|------|------------|
 | pyright | 1.1.414 | MIT | <https://github.com/microsoft/pyright> | `licenses/tools/pyright/LICENSE.txt` |
 | lua-language-server | 3.19.4 | MIT | <https://github.com/LuaLS/lua-language-server> | `licenses/tools/lua-language-server/LICENSE` |
-| clangd | 23.1.0 | Apache-2.0 WITH LLVM-exception | <https://github.com/clangd/clangd> | `licenses/tools/clangd/LICENSE.TXT` |
+| clangd | 23.1.7 | Apache-2.0 WITH LLVM-exception | <https://github.com/clangd/clangd> | `licenses/tools/clangd/LICENSE.TXT` |
 | vscode-json-language-server（vscode-langservers-extracted） | 4.10.0 | MIT | <https://github.com/hrsh7th/vscode-langservers-extracted> | `licenses/tools/vscode-langservers-extracted/LICENSE` |
 | yaml-language-server | 1.25.0 | MIT | <https://github.com/redhat-developer/yaml-language-server> | `licenses/tools/yaml-language-server/LICENSE` |
 | taplo | 0.10.0 | MIT | <https://github.com/tamasfe/taplo> | `licenses/tools/taplo/LICENSE` |
@@ -29,9 +29,12 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 | ripgrep | 16.0.0 | MIT OR Unlicense | <https://github.com/BurntSushi/ripgrep> | `licenses/tools/ripgrep/` |
 | fd | 10.5.2 | MIT OR Apache-2.0 | <https://github.com/sharkdp/fd> | `licenses/tools/fd/` |
 
+> arm64 的 clangd 23.1.7 来自 `clangd-bin` 预编译包，二进制由 LLVM clangd 静态构建；
+> `sources/clangd-23.1.0.tar.gz` 是 clangd 仓库的 23.1.0 快照。
+
 ## Tree-sitter 解析器
 
-`parsers/linux-x86_64/` 中的解析器二进制由对应版本的源码编译，queries 和 parser revision
+`parsers/linux-arm64/` 中的解析器二进制由对应版本的源码编译，queries 和 parser revision
 元数据来自 nvim-treesitter 快照。构建时的 Neovim tree-sitter `language_version` 为 15。
 
 | 组件 | 版本 / 提交 | 许可证 | 上游 | 许可证文本 |
@@ -47,7 +50,7 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 | tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-yaml> | `licenses/treesitter/tree-sitter-yaml/LICENSE` |
 | nvim-treesitter（queries 与 revision 元数据） | 4916d6592ede8c07973490d9322f187e07dfefac | Apache-2.0 | <https://github.com/nvim-treesitter/nvim-treesitter> | `licenses/treesitter/nvim-treesitter/LICENSE` |
 
-解析器使用 tree-sitter CLI 0.27.3 构建；CLI 不随离线包分发。tree-sitter 项目的许可证文本见
+解析器使用 Zig 0.17.1 交叉编译（aarch64-linux-gnu，GLIBC 2.17）；Zig 不随离线包分发。tree-sitter 项目的许可证文本见
 `licenses/treesitter/tree-sitter/LICENSE`。
 
 nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照复制的 queries 和 revision

@@ -1,10 +1,10 @@
-# 离线包版本清单（Linux x86_64）
+# 离线包版本清单（Linux arm64）
 #
 # 运行时要求（不包含在离线包中）:
 #   Node.js >= 18  -> prettier / pyright / JSON LSP / YAML LSP
 #   Python  >= 3.10 -> black / pytest / debugpy-adapter
 #
-clangd 23.1.0
+clangd 23.1.7
 clang-format 23.1.5
 ruff 0.17.7
 lua-language-server 3.19.4
