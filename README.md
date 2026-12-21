@@ -2,7 +2,7 @@
 
 主配置仓库的 Windows x86_64 离线工具包，通过 `vendor/offline` 子模块使用，适用于无法访问外网的 Windows 服务器。
 
-当前分支为 `windows-x86_64`；Linux 使用 `linux-x86_64` 分支。
+当前分支为 `windows-x86_64`；其他平台：`linux-x86_64`（默认分支）、`linux-arm64`。
 
 ## 主要内容
 
