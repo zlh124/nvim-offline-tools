@@ -7,7 +7,6 @@ MPL-2.0 源码提供）和第三方声明追溯。
 |------|------|------|------|
 | `StyLua-v2.7.0.tar.gz` | StyLua | 2.7.0 | MPL-2.0 源码 |
 | `clangd-23.1.0.tar.gz` | clangd | 23.1.0 | 许可证 / 源码 |
-| `codelldb-v1.12.3.tar.gz` | codelldb | 1.12.3 | 许可证 / 源码 |
 | `fd-v10.5.2.tar.gz` | fd | 10.5.2 | 许可证 / 源码 |
 | `jq-jq-1.8.2.tar.gz` | jq | 1.8.2 | 许可证 / 源码 |
 | `lazygit-v0.68.0.tar.gz` | lazygit | 0.68.0 | 许可证 / 源码 |

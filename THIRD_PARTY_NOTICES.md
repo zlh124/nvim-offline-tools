@@ -16,7 +16,6 @@
 | taplo | 0.10.0 | MIT | <https://github.com/tamasfe/taplo> | `licenses/tools/taplo/LICENSE` |
 | typos-lsp | 0.1.59 | MIT | <https://github.com/tekumara/typos-lsp> | `licenses/tools/typos-lsp/LICENSE` |
 | clang-format | 23.1.5 | Apache-2.0 WITH LLVM-exception | <https://github.com/llvm/llvm-project> | `licenses/tools/clang-format/LICENSE.md` |
-| codelldb | 1.12.3 | MIT；内含 LLDB（Apache-2.0 WITH LLVM-exception）和 Python 3.12（PSF） | <https://github.com/vadimcn/codelldb> | `licenses/tools/codelldb/` |
 | ruff | 0.17.7 | MIT | <https://github.com/astral-sh/ruff> | `licenses/tools/ruff/LICENSE` |
 | black | 26.10.1 | MIT | <https://github.com/psf/black> | `licenses/tools/black/licenses/LICENSE` |
 | stylua | 2.7.0 | MPL-2.0 | <https://github.com/JohnnyMorganz/StyLua> | `licenses/tools/stylua/LICENSE.md` |
@@ -71,16 +70,12 @@ nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照�
 
 ## 源码与许可证说明
 
-- `sources/` 保存了 clangd、codelldb、fd、jq、lazygit、ripgrep、ruff、shfmt、
+- `sources/` 保存了 clangd、fd、jq、lazygit、ripgrep、ruff、shfmt、
   StyLua、taplo、typos-lsp 等项目的源码归档，便于核对许可证和第三方声明。
 - `sources/treesitter/` 保存上述 Tree-sitter 解析器源码归档和 nvim-treesitter 快照。
 - ruff 的 CycloneDX SBOM 见 `licenses/tools/ruff/ruff.cyclonedx.json`。
 - StyLua 使用 MPL-2.0；本仓库同时提供 StyLua 2.7.0 的完整源码归档
   `sources/StyLua-v2.7.0.tar.gz`。
-- codelldb 内含 LLDB，相关 LLVM 许可证文本见
-  `licenses/tools/codelldb/LLVM-LICENSE.TXT`。
-- codelldb 还自带 `libpython312.so`，Python 3.12 的许可证文本见
-  `licenses/tools/codelldb/Python-3.12-LICENSE.txt`。
 - 为了让 Python 工具不绑定到构建时的 CPython 版本，离线包中的 black、pytest、debugpy、xmlformatter
   使用上游发行包中的纯 Python 实现，未包含针对 CPython 3.13 编译的加速扩展模块。
   这是对 Python 发行包内容的重新打包，并非修改这些项目的源代码。
