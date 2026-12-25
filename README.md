@@ -7,7 +7,7 @@
 ## 主要内容
 
 - Windows 版 LSP、格式化、调试适配器、搜索和终端工具
-- 10 个 Tree-sitter 解析器（DLL）及 queries
+- 12 个 Tree-sitter 解析器（DLL）及 queries
 - 许可证、源码归档和版本清单
 
 工具版本见 `windows-x86_64/versions.txt`，解析器版本见 `parsers/windows-x86_64/versions.txt`；许可证见

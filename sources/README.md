@@ -34,8 +34,9 @@ MPL-2.0 源码提供）和第三方声明追溯。
 | `tree-sitter-markdown-f969cd3ae3f9fbd4e43205431d0ae286014c05b5.tar.gz` | tree-sitter-markdown | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 |
 | `tree-sitter-java-e10607b45ff745f5f876bfa3e94fbcc6b44bdc11.tar.gz` | tree-sitter-java | e10607b45ff745f5f876bfa3e94fbcc6b44bdc11 |
 | `tree-sitter-yaml-4463985dfccc640f3d6991e3396a2047610cf5f8.tar.gz` | tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 |
+| `tree-sitter-xml-5000ae8f22d11fbe93939b05c1e37cf21117162d.tar.gz` | tree-sitter-xml（xml / dtd） | 5000ae8f22d11fbe93939b05c1e37cf21117162d |
 | `nvim-treesitter-4916d6592ede8c07973490d9322f187e07dfefac.tar.gz` | nvim-treesitter | 4916d6592ede8c07973490d9322f187e07dfefac |
 
-markdown 与 markdown_inline 两个解析器共用 `tree-sitter-markdown` 源码归档。
+markdown 与 markdown_inline 两个解析器共用 `tree-sitter-markdown` 源码归档；xml 与 dtd 共用 `tree-sitter-xml` 源码归档。
 
 这些归档均来自各项目的 GitHub 仓库标签或默认分支的源码快照。

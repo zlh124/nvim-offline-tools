@@ -25,6 +25,7 @@
 | shfmt | 3.15.0 | BSD-3-Clause | <https://github.com/mvdan/sh> | `licenses/tools/shfmt/LICENSE` |
 | debugpy-adapter（debugpy） | 1.8.22 | MIT | <https://github.com/microsoft/debugpy> | `licenses/tools/debugpy/licenses/LICENSE` |
 | pytest | 9.2.0 | MIT | <https://github.com/pytest-dev/pytest> | `licenses/tools/pytest/licenses/LICENSE` |
+| xmlformatter（xmlformat） | 0.2.9 | MIT | <https://github.com/pamoller/xmlformatter> | `licenses/tools/xmlformatter/licenses/LICENSE.txt` |
 | lazygit | 0.68.0 | MIT | <https://github.com/jesseduffield/lazygit> | `licenses/tools/lazygit/LICENSE` |
 | ripgrep | 16.0.0 | MIT OR Unlicense | <https://github.com/BurntSushi/ripgrep> | `licenses/tools/ripgrep/` |
 | fd | 10.5.2 | MIT OR Apache-2.0 | <https://github.com/sharkdp/fd> | `licenses/tools/fd/` |
@@ -45,6 +46,7 @@
 | tree-sitter-markdown（markdown / markdown_inline） | f969cd3ae3f9fbd4e43205431d0ae286014c05b5 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-markdown> | `licenses/treesitter/tree-sitter-markdown/LICENSE` |
 | tree-sitter-java | e10607b45ff745f5f876bfa3e94fbcc6b44bdc11 | MIT | <https://github.com/tree-sitter/tree-sitter-java> | `licenses/treesitter/tree-sitter-java/LICENSE` |
 | tree-sitter-yaml | 4463985dfccc640f3d6991e3396a2047610cf5f8 | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-yaml> | `licenses/treesitter/tree-sitter-yaml/LICENSE` |
+| tree-sitter-xml（xml / dtd） | 5000ae8f22d11fbe93939b05c1e37cf21117162d | MIT | <https://github.com/tree-sitter-grammars/tree-sitter-xml> | `licenses/treesitter/tree-sitter-xml/LICENSE` |
 | nvim-treesitter（queries 与 revision 元数据） | 4916d6592ede8c07973490d9322f187e07dfefac | Apache-2.0 | <https://github.com/nvim-treesitter/nvim-treesitter> | `licenses/treesitter/nvim-treesitter/LICENSE` |
 
 解析器使用 llvm-mingw clang 23.1.8（x86_64-w64-windows-gnu，UCRT）交叉编译；编译工具不随离线包分发。tree-sitter 项目的许可证文本见
@@ -76,7 +78,7 @@ nvim-treesitter 插件本身不随离线包分发；这里只包含从其快照�
   `licenses/tools/codelldb/LLVM-LICENSE.TXT`。
 - codelldb 还自带 `python312.dll`（以及 `python3.dll`），Python 3.12 的许可证文本见
   `licenses/tools/codelldb/Python-3.12-LICENSE.txt`。
-- 为了让 Python 工具不绑定到构建时的 CPython 版本，离线包中的 black、pytest、debugpy
+- 为了让 Python 工具不绑定到构建时的 CPython 版本，离线包中的 black、pytest、debugpy、xmlformatter
   使用上游发行包中的纯 Python 实现，未包含针对 CPython 3.13 编译的加速扩展模块。
   这是对 Python 发行包内容的重新打包，并非修改这些项目的源代码。
 - Node.js 与 Python 运行时由服务器提供，不包含在此离线包中。
