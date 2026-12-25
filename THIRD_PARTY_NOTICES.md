@@ -10,7 +10,7 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 |------|------|--------|------|------------|
 | pyright | 1.1.414 | MIT | <https://github.com/microsoft/pyright> | `licenses/tools/pyright/LICENSE.txt` |
 | lua-language-server | 3.19.4 | MIT | <https://github.com/LuaLS/lua-language-server> | `licenses/tools/lua-language-server/LICENSE` |
-| clangd | 23.1.0 | Apache-2.0 WITH LLVM-exception | <https://github.com/clangd/clangd> | `licenses/tools/clangd/LICENSE.TXT` |
+| clangd | 23.1.7 | Apache-2.0 WITH LLVM-exception | <https://github.com/clangd/clangd> | `licenses/tools/clangd/LICENSE.TXT` |
 | vscode-json-language-server（vscode-langservers-extracted） | 4.10.0 | MIT | <https://github.com/hrsh7th/vscode-langservers-extracted> | `licenses/tools/vscode-langservers-extracted/LICENSE` |
 | yaml-language-server | 1.25.0 | MIT | <https://github.com/redhat-developer/yaml-language-server> | `licenses/tools/yaml-language-server/LICENSE` |
 | taplo | 0.10.0 | MIT | <https://github.com/tamasfe/taplo> | `licenses/tools/taplo/LICENSE` |
@@ -29,6 +29,9 @@ Tree-sitter 解析器。它们仍归各自作者所有，并继续适用各自�
 | lazygit | 0.68.0 | MIT | <https://github.com/jesseduffield/lazygit> | `licenses/tools/lazygit/LICENSE` |
 | ripgrep | 16.0.0 | MIT OR Unlicense | <https://github.com/BurntSushi/ripgrep> | `licenses/tools/ripgrep/` |
 | fd | 10.5.2 | MIT OR Apache-2.0 | <https://github.com/sharkdp/fd> | `licenses/tools/fd/` |
+
+> Linux x86_64 的 clangd 23.1.7 来自 `clangd-bin` 预编译包，二进制由 LLVM clangd 静态构建；
+> `sources/clangd-23.1.0.tar.gz` 是 clangd 仓库的 23.1.0 快照。
 
 ## Tree-sitter 解析器
 
