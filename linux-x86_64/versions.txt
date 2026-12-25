@@ -10,7 +10,6 @@ ruff 0.17.7
 lua-language-server 3.19.4
 taplo 0.10.0
 typos-lsp 0.1.59
-codelldb 1.12.3
 lazygit 0.68.0
 stylua 2.7.0
 jq 1.8.2
