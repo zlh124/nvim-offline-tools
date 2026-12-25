@@ -40,3 +40,6 @@ MPL-2.0 源码提供）和第三方声明追溯。
 markdown 与 markdown_inline 两个解析器共用 `tree-sitter-markdown` 源码归档；xml 与 dtd 共用 `tree-sitter-xml` 源码归档。
 
 这些归档均来自各项目的 GitHub 仓库标签或默认分支的源码快照。
+
+> Windows x86_64 分支的 clangd 二进制为 23.1.7（来自 `clangd-bin` 预编译包）；
+> `clangd-23.1.0.tar.gz` 为 clangd 仓库的 23.1.0 快照。
